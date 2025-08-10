@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Kajian Teknologi Sekolah</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+        }
+        
+        .slide {
+            background: white;
+            width: 1600px;
+            height: 900px;
+            border-radius: 12px;
+            padding: 60px 80px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 50px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+        
+        .title {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .subtitle {
+            font-size: 22px;
+            color: #7f8c8d;
+            margin: 15px 0 0 0;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            height: 100%;
+        }
+        
+        .section {
+            background: #f8f9fb;
+            border-radius: 12px;
+            padding: 35px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0 0 30px 0;
+            text-align: center;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 200px;
+            margin-bottom: 25px;
+        }
+        
+        .stats {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #34495e;
+            font-weight: 500;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #dddfe7, #dccbec);
+            color: white;
+            border-left: 3px solid #fff;
+        }
+        
+        .key-insight {
+            background: #e8f4fd;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .insight-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .chart-small {
+            height: 140px;
+        }
+        
+        .demo-chart {
+            margin-bottom: 20px;
+        }
+        
+        .demo-subtitle {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+            text-align: center;
+        }
+        
+        .chart-container-mini {
+            position: relative;
+            height: 120px;
+            margin-bottom: 15px;
+        }
+        
+        .warning-insight {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+        }
+        
+        .success-insight {
+            background: #d4edda;
+            border: 2px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="header">
+            <h1 class="title">Kajian Keperluan Teknologi Pendidikan Orang Asli</h1>
+            <p class="subtitle">SMAR Nurul Hidayah • Analisis Projek DIY & Microsoft Word (n=20 Pelajar)</p>
+        </div>
+        
+        <div class="content">
+            <!-- Demographics & Profile -->
+            <div class="section">
+                <h2 class="section-title">Profil Pelajar</h2>
+                
+                <!-- Gender Chart -->
+                <div class="demo-chart">
+                    <h4 class="demo-subtitle">Jantina</h4>
+                    <div class="chart-container-mini">
+                        <canvas id="genderChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Age Chart -->
+                <div class="demo-chart">
+                    <h4 class="demo-subtitle">Umur</h4>
+                    <div class="chart-container-mini">
+                        <canvas id="ageChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Ethnicity Chart -->
+                <div class="demo-chart">
+                    <h4 class="demo-subtitle">Suku Kaum</h4>
+                    <div class="chart-container-mini">
+                        <canvas id="ethnicityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DIY Fan Project Interest -->
+            <div class="section">
+                <h2 class="section-title">Minat Projek DIY Kipas</h2>
+                <div class="chart-container">
+                    <canvas id="diyChart"></canvas>
+                </div>
+                <div class="stats">
+                    <div class="stat-item highlight">
+                        <span class="stat-label">Berminat Belajar</span>
+                        <span class="stat-value">85%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tidak Pernah Cuba</span>
+                        <span class="stat-value">70%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Suka Kumpulan</span>
+                        <span class="stat-value">65%</span>
+                    </div>
+                </div>
+                <div class="key-insight success-insight">
+                    <p class="insight-text">🚀 Potensi tinggi walaupun kurang pengalaman</p>
+                </div>
+            </div>
+            
+            <!-- Microsoft Word Skills Gap -->
+            <div class="section">
+                <h2 class="section-title">Kemahiran Microsoft Word</h2>
+                <div class="chart-container">
+                    <canvas id="wordChart"></canvas>
+                </div>
+                <div class="stats">
+                    <div class="stat-item" style="border-left: 3px solid #e74c3c;">
+                        <span class="stat-label">Tidak Tahu Format</span>
+                        <span class="stat-value">100%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tidak Pernah Guna</span>
+                        <span class="stat-value">45%</span>
+                    </div>
+                    <div class="stat-item highlight">
+                        <span class="stat-label">Mahu Latihan</span>
+                        <span class="stat-value">80%</span>
+                    </div>
+                </div>
+                <div class="key-insight warning-insight">
+                    <p class="insight-text">⚠️ Jurang kemahiran kritikal - latihan asas diperlukan</p>
+                </div>
+            </div>
+            
+            <!-- Learning Preferences -->
+            <div class="section">
+                <h2 class="section-title">Keutamaan Pembelajaran</h2>
+                <div class="chart-container">
+                    <canvas id="learningChart"></canvas>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Suka Video Tutorial</span>
+                        <span class="stat-value">65%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tutorial Teknologi</span>
+                        <span class="stat-value">60%</span>
+                    </div>
+                    <div class="stat-item highlight">
+                        <span class="stat-label">Word Penting</span>
+                        <span class="stat-value">95%</span>
+                    </div>
+                </div>
+                <div class="key-insight">
+                    <p class="insight-text">🎯 Pembelajaran berkumpulan + video teknologi = formula kejayaan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chart.js plugin for displaying percentages
+        const percentagePlugin = {
+            id: 'percentageLabels',
+            afterDatasetDraw(chart) {
+                const { ctx, data } = chart;
+                const total = data.datasets[0].data.reduce((a, b) => a + b, 0);
+                
+                chart.getDatasetMeta(0).data.forEach((segment, index) => {
+                    const { x, y } = segment.tooltipPosition();
+                    const percentage = Math.round((data.datasets[0].data[index] / total) * 100);
+                    
+                    if (percentage >= 5) { // Only show percentage if >= 5%
+                        ctx.fillStyle = '#000';
+                        ctx.font = '11px Segoe UI';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(`${percentage}%`, x, y);
+                    }
+                });
+            }
+        };
+
+        Chart.register(percentagePlugin);
+
+        // Gender Chart
+        const genderCtx = document.getElementById('genderChart').getContext('2d');
+        new Chart(genderCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Perempuan', 'Lelaki'],
+                datasets: [{
+                    data: [55, 45],
+                    backgroundColor: ['#f8bbd9', '#90caf9'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            fontSize: 11,
+                            padding: 8
+                        }
+                    }
+                }
+            }
+        });
+
+        // Age Chart
+        const ageCtx = document.getElementById('ageChart').getContext('2d');
+        new Chart(ageCtx, {
+            type: 'pie',
+            data: {
+                labels: ['13 tahun', '14 tahun', '15 tahun', '16 tahun'],
+                datasets: [{
+                    data: [30, 25, 25, 20],
+                    backgroundColor: ['#a5d6a7', '#ffcc80', '#9fa8da', '#ce93d8'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            fontSize: 10,
+                            padding: 6
+                        }
+                    }
+                }
+            }
+        });
+
+        // Ethnicity Chart
+        const ethnicityCtx = document.getElementById('ethnicityChart').getContext('2d');
+        new Chart(ethnicityCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Temiar', 'Jahai', 'Semai', 'Semenanjung'],
+                datasets: [{
+                    data: [85, 5, 5, 5],
+                    backgroundColor: ['#90a4ae', '#81d4fa', '#ffab91', '#bcaaa4'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            fontSize: 10,
+                            padding: 6
+                        }
+                    }
+                }
+            }
+        });
+
+        // DIY Project Interest Chart
+        const diyCtx = document.getElementById('diyChart').getContext('2d');
+        new Chart(diyCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Sangat Berminat', 'Berminat', 'Tidak Berminat'],
+                datasets: [{
+                    label: 'Bilangan Pelajar',
+                    data: [8, 9, 3],
+                    backgroundColor: ['#27ae60', '#667eea', '#e74c3c'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 10,
+                        ticks: {
+                            stepSize: 2
+                        }
+                    }
+                }
+            }
+        });
+
+        // Microsoft Word Skills Chart
+        const wordCtx = document.getElementById('wordChart').getContext('2d');
+        new Chart(wordCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Tidak Pernah', 'Kadang-kadang', 'Selalu Guna'],
+                datasets: [{
+                    data: [45, 40, 15],
+                    backgroundColor: ['#e74c3c', '#f39c12', '#27ae60'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            fontSize: 12,
+                            padding: 8
+                        }
+                    }
+                }
+            }
+        });
+
+        // Learning Preferences Chart
+        const learningCtx = document.getElementById('learningChart').getContext('2d');
+        new Chart(learningCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Pembelajaran Berkumpulan', 'Video Tutorial', 'Projek Hands-on'],
+                datasets: [{
+                    label: 'Peratus Minat',
+                    data: [65, 65, 85],
+                    backgroundColor: ['#667eea', '#764ba2', '#3498db'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

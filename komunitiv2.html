@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Survey Analysis</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+        }
+        
+        .slide {
+            background: white;
+            width: 1600px;
+            height: 900px;
+            border-radius: 12px;
+            padding: 60px 80px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 50px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+        
+        .title {
+            font-size: 52px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .subtitle {
+            font-size: 22px;
+            color: #7f8c8d;
+            margin: 15px 0 0 0;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            height: 100%;
+        }
+        
+        .section {
+            background: #f8f9fb;
+            border-radius: 12px;
+            padding: 35px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .section-title {
+            font-size: 26px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0 0 30px 0;
+            text-align: center;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 200px;
+            margin-bottom: 25px;
+        }
+        
+        .stats {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: #34495e;
+            font-weight: 500;
+        }
+        
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, #dddfe7, #dccbec);
+            color: #2c3e50;
+            border-left: 3px solid #667eea;
+        }
+        
+        .key-insight {
+            background: #e8f4fd;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .insight-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+        
+        .chart-small {
+            height: 140px;
+        }
+        
+        .negative-stat {
+            border-left: 3px solid #e74c3c;
+        }
+        
+        .positive-stat {
+            border-left: 3px solid #27ae60;
+        }
+        
+        .warning-insight {
+            background: #ffeaa7;
+            border: 2px solid #fdcb6e;
+        }
+        
+        .success-insight {
+            background: #d1f2eb;
+            border: 2px solid #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="header">
+            <h1 class="title">Kajian Teknologi Pendidikan Komuniti Orang Asli</h1>
+            <p class="subtitle">Suku Temiar, Sungai Siput • 15 Responden • Ogos 2025</p>
+        </div>
+        
+        <div class="content">
+            <!-- Demographics & Technology Ownership -->
+            <div class="section">
+                <h2 class="section-title">Demografi & Kepemilikan</h2>
+                <div class="chart-container chart-small">
+                    <canvas id="demographicsChart"></canvas>
+                </div>
+                <div class="stats">
+                    <div class="stat-item highlight">
+                        <span class="stat-label">Dewasa (31+ tahun)</span>
+                        <span class="stat-value">80%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Perempuan</span>
+                        <span class="stat-value">67%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Ibu Bapa</span>
+                        <span class="stat-value">87%</span>
+                    </div>
+                    <div class="stat-item positive-stat">
+                        <span class="stat-label">Ada Gajet</span>
+                        <span class="stat-value">60%</span>
+                    </div>
+                    <div class="stat-item negative-stat">
+                        <span class="stat-label">Ada Internet</span>
+                        <span class="stat-value">33%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Technology Usage Patterns -->
+            <div class="section">
+                <h2 class="section-title">Pola Penggunaan</h2>
+                <div class="chart-container">
+                    <canvas id="usageChart"></canvas>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Telefon Pintar</span>
+                        <span class="stat-value">53%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Pengguna: Ibu</span>
+                        <span class="stat-value">33%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Tahu Apps</span>
+                        <span class="stat-value">40%</span>
+                    </div>
+                    <div class="stat-item negative-stat">
+                        <span class="stat-label">Guna Untuk Belajar</span>
+                        <span class="stat-value">13%</span>
+                    </div>
+                </div>
+                <div class="key-insight">
+                    <p class="insight-text">📱 Jurang yang besar antara kepemilikan (60%) dan penggunaan teknologi untuk pendidikan (13%)</p>
+                </div>
+            </div>
+            
+            <!-- Digital Literacy & Security -->
+            <div class="section">
+                <h2 class="section-title">Literasi & Keselamatan</h2>
+                <div class="chart-container">
+                    <canvas id="securityChart"></canvas>
+                </div>
+                <div class="stats">
+                    <div class="stat-item positive-stat">
+                        <span class="stat-label">Tahu Google</span>
+                        <span class="stat-value">40%</span>
+                    </div>
+                    <div class="stat-item negative-stat">
+                        <span class="stat-label">Tidak Tahu Risiko</span>
+                        <span class="stat-value">67%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Ada Elektronik</span>
+                        <span class="stat-value">60%</span>
+                    </div>
+                    <div class="stat-item negative-stat">
+                        <span class="stat-label">Tak Pernah Online</span>
+                        <span class="stat-value">53%</span>
+                    </div>
+                </div>
+                <div class="key-insight warning-insight">
+                    <p class="insight-text">⚠️ Pendidikan keselamatan digital kritikal diperlukan</p>
+                </div>
+            </div>
+            
+            <!-- Training Interest & Educational Technology -->
+            <div class="section">
+                <h2 class="section-title">Minat Latihan & Potensi</h2>
+                <div class="chart-container">
+                    <canvas id="trainingChart"></canvas>
+                </div>
+                <div class="stats">
+                    <div class="stat-item highlight">
+                        <span class="stat-label">Berminat Latihan</span>
+                        <span class="stat-value">73%</span>
+                    </div>
+                    <div class="stat-item positive-stat">
+                        <span class="stat-label">Sangat Berminat</span>
+                        <span class="stat-value">27%</span>
+                    </div>
+                    <div class="stat-item positive-stat">
+                        <span class="stat-label">Percaya Teknologi Membantu</span>
+                        <span class="stat-value">60%</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Pernah Cuba Online</span>
+                        <span class="stat-value">33%</span>
+                    </div>
+                </div>
+                <div class="key-insight success-insight">
+                    <p class="insight-text">🎯 Potensi tinggi: 73% mahukan latihan teknologi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Demographics Age Distribution
+        const demographicsCtx = document.getElementById('demographicsChart').getContext('2d');
+        new Chart(demographicsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['31-45 tahun', '45+ tahun', '18-30 tahun'],
+                datasets: [{
+                    data: [5, 7, 3],
+                    backgroundColor: ['#3498db', '#2c3e50', '#95a5a6'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            fontSize: 12,
+                            padding: 8
+                        }
+                    }
+                }
+            }
+        });
+
+        // Usage Patterns
+        const usageCtx = document.getElementById('usageChart').getContext('2d');
+        new Chart(usageCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Ada Gajet', 'Telefon Pintar', 'Tahu Apps', 'Guna Belajar'],
+                datasets: [{
+                    label: 'Peratus',
+                    data: [60, 53, 40, 13],
+                    backgroundColor: ['#667eea', '#764ba2', '#3498db', '#e74c3c'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20,
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Security & Digital Literacy
+        const securityCtx = document.getElementById('securityChart').getContext('2d');
+        new Chart(securityCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Tahu Google', 'Tahu Risiko', 'Tak Pernah Online'],
+                datasets: [{
+                    label: 'Peratus',
+                    data: [40, 33, 53],
+                    backgroundColor: ['#27ae60', '#f39c12', '#e74c3c'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20,
+                            callback: function(value) {
+                                return value + '%';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Training Interest
+        const trainingCtx = document.getElementById('trainingChart').getContext('2d');
+        new Chart(trainingCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Sangat Berminat', 'Berminat', 'Tidak Berminat'],
+                datasets: [{
+                    data: [4, 7, 4],
+                    backgroundColor: ['#27ae60', '#667eea', '#e74c3c'],
+                    borderWidth: 2,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            fontSize: 11,
+                            padding: 6
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
